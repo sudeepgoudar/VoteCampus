@@ -68,3 +68,4 @@ Candidate images are saved under `static/uploads/`. The folder is included with 
 - Keep `.env` private.
 - Use HTTPS in production.
 - This is a college mini-project starter, not a certified election system. A production election needs independent security review, stronger identity verification, auditability, access controls, and privacy safeguards.
+gunicorn
