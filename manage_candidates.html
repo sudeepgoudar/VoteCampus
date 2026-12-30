@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Candidates - VoteCampus</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+            margin: 0;
+        }
+
+        header {
+            background: #082b70;
+            color: white;
+            padding: 20px 35px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 18px 0;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px #00000010;
+        }
+
+        h2 {
+            color: #082b70;
+        }
+
+        a.button {
+            display: inline-block;
+            background: #0865e8;
+            color: white;
+            padding: 12px 18px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .back {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">VoteCampus - Manage Candidates</h2>
+    <a class="back" href="{{ url_for('admin.admin_dashboard') }}">
+        ← Admin Dashboard
+    </a>
+</header>
+
+<div class="container">
+
+    <h2>Select an Election</h2>
+
+    {% for election in elections %}
+
+    <div class="card">
+
+        <h3>{{ election[1] }}</h3>
+
+        <p>Status: {{ election[2] }}</p>
+
+        <a class="button"
+           href="{{ url_for('admin.add_candidate', election_id=election[0]) }}"
+            class="btn">
+           Add Candidates
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="card">
+        <p>No elections available. Create an election first.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

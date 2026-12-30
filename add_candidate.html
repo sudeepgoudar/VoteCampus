@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Candidate | VoteCampus</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fc;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 650px;
+            background: white;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #172554;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px;
+            margin-top: 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .messages {
+            color: #b91c1c;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">VoteCampus Admin</h2>
+    <a href="{{ url_for('admin.admin_logout') }}"
+       style="color:white;">Logout</a>
+</header>
+
+<div class="container">
+
+    <h2>Add Candidate</h2>
+
+    <p style="text-align:center;">
+        Election: {{ election[1] }}
+    </p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="messages">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST"
+          action="{{ url_for('admin.add_candidate', election_id=election[0]) }}"
+          enctype="multipart/form-data">
+
+        <label>Candidate Name</label>
+        <input type="text" name="candidate_name" required>
+
+        <label>Student USN</label>
+        <input type="text" name="usn" required>
+
+        <label>Department</label>
+        <input type="text" name="department" required>
+
+        <label>Academic Year</label>
+        <input type="text" name="academic_year" required>
+
+        <label>Manifesto</label>
+        <textarea name="manifesto" rows="4" required></textarea>
+
+        <label>Candidate Photograph</label>
+        <input type="file"
+               name="photo"
+               accept=".jpg,.jpeg,.png,.webp"
+               required>
+
+        <button type="submit">Save Candidate</button>
+
+    </form>
+
+    <a class="back"
+       href="{{ url_for('admin.manage_candidates') }}">
+        ← Back to Manage Candidates
+    </a>
+
+</div>
+
+</body>
+</html>

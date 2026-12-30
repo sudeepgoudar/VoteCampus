@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoteCampus - Cast Your Vote</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fc;
+            color: #17345c;
+        }
+
+        header {
+            background: #075dcc;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #ffffff25;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #075dcc, #2789ed);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .hero h1 {
+            margin-top: 0;
+        }
+
+        .hero svg {
+            width: 110px;
+            height: 110px;
+        }
+
+        .candidate-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .candidate {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px #dce4f0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .candidate:hover {
+            transform: translateY(-4px);
+        }
+
+        .candidate:has(input:checked) {
+            border-color: #075dcc;
+            background: #f5f9ff;
+        }
+
+        .candidate-photo {
+            width: 100%;
+            height: 220px;
+            background: #dceaff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .candidate-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .avatar {
+            font-size: 65px;
+            color: #075dcc;
+        }
+
+        .candidate-info {
+            padding: 20px;
+        }
+
+        .candidate-info h2 {
+            color: #075dcc;
+            margin-top: 0;
+        }
+
+        .candidate-info p {
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .manifesto {
+            background: #f1f5f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .select-area {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .select-area input {
+            accent-color: #075dcc;
+            transform: scale(1.3);
+            margin-right: 8px;
+        }
+
+        .submit-btn {
+            background: #075dcc;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .submit-btn:hover {
+            background: #03479e;
+        }
+
+        .submit-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .message {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 3px 10px #dce4f0;
+        }
+
+        .success {
+            border-left: 5px solid #16a34a;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #075dcc;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 600px) {
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            header {
+                padding: 15px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>VoteCampus</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div>
+            <h1>Cast Your Vote</h1>
+            <h3>{{ election_name }}</h3>
+            <p>Your choice matters in this college election.</p>
+        </div>
+
+        <svg viewBox="0 0 150 150" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <rect x="20" y="50" width="110" height="80"
+                  rx="12" fill="white"/>
+
+            <path d="M38 50 L55 25 H95 L112 50"
+                  stroke="#FFD166" stroke-width="9"
+                  stroke-linejoin="round"/>
+
+            <path d="M48 95 L68 112 L105 77"
+                  stroke="#075dcc" stroke-width="9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+
+        </svg>
+
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if has_voted %}
+
+        <div class="message success">
+
+            <h2>Thank You for Participating!</h2>
+
+            <p>Your demo vote has already been recorded for this election.</p>
+
+        </div>
+
+    {% elif candidates %}
+
+        <h2>Select Your Candidate</h2>
+
+        <p>Please review the candidate information and select only one candidate.</p>
+
+        <form method="POST" id="votingForm">
+
+            <div class="candidate-list">
+
+                {% for candidate in candidates %}
+
+                <label class="candidate">
+
+                    <div class="candidate-photo">
+
+                        {% if candidate[6] %}
+
+                            <img
+                                src="{{ url_for('static', filename='uploads/' + candidate[6]) }}"
+                                alt="{{ candidate[1] }}"
+                            >
+
+                        {% else %}
+
+                            <div class="avatar">👤</div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="candidate-info">
+
+                        <h2>{{ candidate[1] }}</h2>
+
+                        <p>
+                            <b>USN:</b>
+                            {{ candidate[5] or 'Not provided' }}
+                        </p>
+
+                        <p>
+                            <b>Department:</b>
+                            {{ candidate[2] }}
+                        </p>
+
+                        <p>
+                            <b>Academic Year:</b>
+                            {{ candidate[3] }}
+                        </p>
+
+                        <div class="manifesto">
+
+                            <b>Candidate Manifesto</b>
+
+                            <p>
+                                {{ candidate[4] or 'No manifesto provided.' }}
+                            </p>
+
+                        </div>
+
+                        <div class="select-area">
+
+                            <input
+                                type="radio"
+                                name="candidate_id"
+                                value="{{ candidate[0] }}"
+                                required
+                            >
+
+                            <b>Select Candidate</b>
+
+                        </div>
+
+                    </div>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <button class="submit-btn" type="submit">
+                Submit My Vote →
+            </button>
+
+        </form>
+
+        <script>
+            document.getElementById("votingForm").addEventListener("submit", function(event) {
+
+                const selected = document.querySelector(
+                    'input[name="candidate_id"]:checked'
+                );
+
+                if (!selected) {
+                    event.preventDefault();
+                    alert("Please select a candidate.");
+                    return;
+                }
+
+                const confirmed = confirm(
+                    "Are you sure you want to submit your demo vote? You cannot change your selection afterwards."
+                );
+
+                if (!confirmed) {
+                    event.preventDefault();
+                }
+
+            });
+        </script>
+
+    {% else %}
+
+        <div class="message">
+
+            <h2>No Candidates Available</h2>
+
+            <p>Please check again later.</p>
+
+        </div>
+
+    {% endif %}
+
+    <a class="back" href="{{ url_for('elections') }}">
+        ← Back to Elections
+    </a>
+
+</main>
+
+</body>
+</html>

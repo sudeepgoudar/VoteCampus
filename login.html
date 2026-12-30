@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoteCampus - Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #eaf2ff, #ffffff);
+        }
+
+        .auth-container {
+            display: flex;
+            width: 950px;
+            max-width: 100%;
+            min-height: 560px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,.12);
+        }
+
+        .auth-left {
+            width: 40%;
+            background: linear-gradient(145deg, #082b70, #0875f5);
+            color: white;
+            padding: 55px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-left h1 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .auth-left p {
+            line-height: 1.8;
+            color: #e1ecff;
+        }
+
+        .auth-icon {
+            font-size: 85px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .auth-right {
+            width: 60%;
+            padding: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .auth-box h2 {
+            font-size: 30px;
+            color: #082b70;
+            margin-bottom: 8px;
+        }
+
+        .auth-subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .login-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .login-tabs a {
+            flex: 1;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 8px;
+            background: #edf3ff;
+            color: #082b70;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .login-tabs a.active {
+            background: #0865e8;
+            color: white;
+        }
+
+        .auth-box label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+            color: #263b60;
+        }
+
+        .auth-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d5deed;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .auth-box input:focus {
+            border-color: #0875f5;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-wrap input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #0865e8;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .auth-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #0865e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+
+        .auth-submit:hover {
+            background: #082b70;
+        }
+
+        .auth-bottom {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: #68758b;
+        }
+
+        .auth-bottom a,
+        .back-home {
+            color: #0865e8;
+            font-weight: bold;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        .message {
+            padding: 11px;
+            border-radius: 7px;
+            background: #fff3cd;
+            color: #795500;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        @media(max-width: 700px) {
+            .auth-container { flex-direction: column; }
+
+            .auth-left, .auth-right { width: 100%; }
+
+            .auth-left { padding: 30px; }
+
+            .auth-left h1 { font-size: 28px; }
+
+            .auth-icon {
+                font-size: 55px;
+                margin: 15px;
+            }
+
+            .auth-right { padding: 30px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-page">
+    <div class="auth-container">
+
+        <div class="auth-left">
+            <h2>🗳️ VoteCampus</h2>
+            <h1>Welcome Back!</h1>
+
+            <p>
+                Login to your account and participate
+                in your college elections.
+            </p>
+
+            <div class="auth-icon">🎓</div>
+
+            <h3>Your Voice. Your College.</h3>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-box">
+
+                <h2>
+                    {{ 'Student Login' if login_type == 'voter'
+                       else 'Admin Login' }}
+                </h2>
+
+                <p class="auth-subtitle">
+                    Access your VoteCampus portal
+                </p>
+
+                {% with messages = get_flashed_messages() %}
+                    {% for msg in messages %}
+                        <p class="message">{{ msg }}</p>
+                    {% endfor %}
+                {% endwith %}
+
+                <div class="login-tabs">
+
+                    <a href="{{ url_for('voter_login') }}"
+                       class="{{ 'active' if login_type == 'voter' else '' }}">
+                        👤 Student Login
+                    </a>
+
+                    <a href="{{ url_for('admin.admin_login') }}"
+                       class="{{ 'active' if login_type == 'admin' else '' }}">
+                        🛡️ Admin Login
+                    </a>
+
+                </div>
+
+                {% if login_type == 'voter' %}
+
+                <form action="{{ url_for('voter_login') }}" method="POST">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        type="tel"
+                        name="mobile"
+                        placeholder="Enter registered mobile number"
+                        maxlength="10"
+                        pattern="[6-9][0-9]{9}"
+                        required
+                    >
+
+                    <label>Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()">
+                            Show
+                        </button>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Student Login →
+                    </button>
+
+                </form>
+
+                <div class="auth-bottom">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">
+                        Register Now
+                    </a>
+                </div>
+
+                {% else %}
+
+                <form action="{{ url_for('admin.admin_login') }}"
+                      method="POST">
+
+                    <label>Admin Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="Enter admin username"
+                        required
+                    >
+
+                    <label>Admin Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Enter admin password"
+                            required
+                        >
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()">
+                            Show
+                        </button>
+                    </div>
+
+                    <button type="submit" class="auth-submit">
+                        Admin Login →
+                    </button>
+
+                </form>
+
+                <div class="auth-bottom">
+                    Authorized college administrators only.
+                </div>
+
+                {% endif %}
+
+                <a href="{{ url_for('home') }}" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const button = document.querySelector(".toggle-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,578 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoteCampus | College Election Portal</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<!-- NAVIGATION BAR -->
+<header class="main-header">
+
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">🗳️</span>
+
+            <div>
+                <h2>VoteCampus</h2>
+                <p>College Election Portal</p>
+            </div>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#elections">Elections</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-buttons">
+
+            <a href="{{ url_for('voter_login') }}"
+               class="login-btn">
+                Voter Login
+            </a>
+
+            <a href="{{ url_for('register') }}"
+               class="register-btn">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="tagline">
+            🎓 COLLEGE ONLINE ELECTION PLATFORM
+        </span>
+
+        <h1>
+            Your Vote.<br>
+            <span>Your Voice.</span>
+        </h1>
+
+        <h3>Make Your College Elections Digital</h3>
+
+        <p>
+            Welcome to VoteCampus, a smart and user-friendly
+            online voting platform designed exclusively for
+            college elections. Participate in student council,
+            class representative and college club elections
+            through secure mobile OTP authentication.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('voter_login') }}"
+               class="primary-btn">
+                Start Voting →
+            </a>
+
+            <a href="#about"
+               class="secondary-btn">
+                Explore More
+            </a>
+
+        </div>
+
+        <div class="features-mini">
+
+            <div>
+                <span>🔐</span>
+                <strong>Secure</strong>
+                <small>Login</small>
+            </div>
+
+            <div>
+                <span>📱</span>
+                <strong>Mobile OTP</strong>
+                <small>Verification</small>
+            </div>
+
+            <div>
+                <span>📊</span>
+                <strong>Election</strong>
+                <small>Results</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+        src="https://images.unsplash.com/photo-1562774053-701939374585?w=1000"
+        alt="College campus building">
+
+        <div class="vote-card">
+
+            <span>🗳️</span>
+
+            <h2>YOUR VOTE</h2>
+
+            <p>YOUR VOICE MATTERS</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="section-heading">
+
+        <span>ABOUT VOTECAMPUS</span>
+
+        <h2>Making College Elections Smarter</h2>
+
+        <p>
+            VoteCampus provides a digital platform
+            for managing college elections efficiently.
+        </p>
+
+    </div>
+
+
+    <div class="about-cards">
+
+        <div class="info-card">
+
+            <span>🎓</span>
+
+            <h3>For College Students</h3>
+
+            <p>
+                Students can participate in college
+                elections and select their preferred candidates.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <span>🔐</span>
+
+            <h3>Secure Authentication</h3>
+
+            <p>
+                Mobile OTP verification helps authenticate
+                registered student accounts.
+            </p>
+
+        </div>
+
+
+        <div class="info-card">
+
+            <span>📈</span>
+
+            <h3>Transparent Results</h3>
+
+            <p>
+                View election results after the
+                administrator publishes them.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ELECTION SECTION -->
+<section class="elections-section" id="elections">
+
+    <div class="section-heading">
+
+        <span>COLLEGE ELECTIONS</span>
+
+        <h2>Participate in Your College Elections</h2>
+
+        <p>
+            Different election categories can be managed
+            through the VoteCampus platform.
+        </p>
+
+    </div>
+
+
+    <div class="election-grid">
+
+        <div class="election-card">
+
+            <div class="election-icon">🏛️</div>
+
+            <h3>Student Council Election</h3>
+
+            <p>
+                Select student council representatives
+                for your college.
+            </p>
+
+        </div>
+
+
+        <div class="election-card">
+
+            <div class="election-icon">👨‍🎓</div>
+
+            <h3>Class Representative</h3>
+
+            <p>
+                Choose your class representative
+                through online voting.
+            </p>
+
+        </div>
+
+
+        <div class="election-card">
+
+            <div class="election-icon">🎭</div>
+
+            <h3>Club Elections</h3>
+
+            <p>
+                Participate in cultural, technical
+                and student club elections.
+            </p>
+
+        </div>
+
+
+        <div class="election-card">
+
+            <div class="election-icon">🏢</div>
+
+            <h3>Department Elections</h3>
+
+            <p>
+                Select department-level student
+                representatives.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <span>OUR FEATURES</span>
+
+        <h2>Why Choose VoteCampus?</h2>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-item">
+
+            <span>📱</span>
+
+            <h3>Mobile OTP Login</h3>
+
+            <p>
+                Verify registered student accounts
+                using mobile OTP.
+            </p>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span>🗳️</span>
+
+            <h3>Online Voting</h3>
+
+            <p>
+                Cast your vote through an
+                easy-to-use digital platform.
+            </p>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span>👥</span>
+
+            <h3>Candidate Details</h3>
+
+            <p>
+                Explore candidate names,
+                profiles and election information.
+            </p>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span>📊</span>
+
+            <h3>Election Results</h3>
+
+            <p>
+                View published election results
+                and voting statistics.
+            </p>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span>⚙️</span>
+
+            <h3>Admin Management</h3>
+
+            <p>
+                Administrators can create elections
+                and manage candidates.
+            </p>
+
+        </div>
+
+
+        <div class="feature-item">
+
+            <span>🔒</span>
+
+            <h3>Duplicate Vote Prevention</h3>
+
+            <p>
+                Enforce one vote per eligible
+                student in each election.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span>SIMPLE PROCESS</span>
+
+        <h2>How VoteCampus Works</h2>
+
+        <p>
+            Four simple steps to participate
+            in college elections.
+        </p>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div>01</div>
+
+            <h3>Register</h3>
+
+            <p>
+                Create your student account
+                using your college details.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div>02</div>
+
+            <h3>Verify OTP</h3>
+
+            <p>
+                Verify your registered
+                mobile number.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div>03</div>
+
+            <h3>Select Candidate</h3>
+
+            <p>
+                Explore the available elections
+                and candidate details.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div>04</div>
+
+            <h3>Cast Your Vote</h3>
+
+            <p>
+                Submit your vote and check
+                your voting status.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ADMIN SECTION -->
+<section class="admin-section">
+
+    <div class="admin-content">
+
+        <span>ADMINISTRATION PORTAL</span>
+
+        <h2>Manage College Elections Easily</h2>
+
+        <p>
+            Authorized college administrators can create
+            elections, add candidates, manage eligible
+            voters and publish election results.
+        </p>
+
+        <a href="{{ url_for('admin.admin_login') }}"
+           class="admin-btn">
+            Admin Login →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- GET STARTED SECTION -->
+<section class="get-started" id="get-started">
+
+    <h2>Ready to Participate in Your College Election?</h2>
+
+    <p>
+        Register today and make your voice count.
+    </p>
+
+    <a href="{{ url_for('register') }}"
+       class="primary-btn">
+        Register Now →
+    </a>
+
+    <a href="{{ url_for('voter_login') }}"
+       class="secondary-btn">
+        Voter Login
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact">
+
+    <div class="footer-content">
+
+        <div>
+
+            <h2>🗳️ VoteCampus</h2>
+
+            <p>College Online Voting System</p>
+
+            <p>
+                A digital platform designed
+                for college-level elections.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>Quick Links</h3>
+
+            <a href="#home">Home</a>
+
+            <a href="#about">About</a>
+
+            <a href="#elections">Elections</a>
+
+            <a href="#features">Features</a>
+
+        </div>
+
+
+        <div>
+
+            <h3>Account</h3>
+
+            <a href="{{ url_for('voter_login') }}">
+                Voter Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Student Registration
+            </a>
+
+            <a href="{{ url_for('admin.admin_login') }}">
+                Admin Login
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 VoteCampus | College Mini Project
+
+    </div>
+
+</footer>
+
+</body>
+</html>

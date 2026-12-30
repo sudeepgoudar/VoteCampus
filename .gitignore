@@ -1,9 +1,2 @@
-.env
-.venv/
-venv/
-__pycache__/
-.pytest_cache/
-*.py[cod]
-.DS_Store
-static/uploads/*
-!static/uploads/.gitkeep
+# Created by venv; see https://docs.python.org/3/library/venv.html
+*

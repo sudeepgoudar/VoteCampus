@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteCampus - Elections</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fc;
+        }
+
+        header {
+            background: #075dcc;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .banner {
+            background: linear-gradient(120deg, #075dcc, #318bed);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .election-card {
+            background: white;
+            padding: 25px;
+            margin-top: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        .status {
+            color: #075dcc;
+            font-weight: bold;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: #075dcc;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin: 8px 8px 0 0;
+        }
+
+        .results-button {
+            background: #16844d;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #075dcc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🗳️ VoteCampus</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<main>
+
+    <section class="banner">
+        <h1>College Elections</h1>
+        <p>Explore elections, candidates and published results.</p>
+    </section>
+
+    <h2>Available Elections</h2>
+
+    {% for election in elections %}
+
+    <div class="election-card">
+
+        <h2>{{ election[1] }}</h2>
+
+        <p>{{ election[2] or 'No description available.' }}</p>
+
+        <p><b>Start Date:</b> {{ election[3] or 'Not announced' }}</p>
+
+        <p><b>End Date:</b> {{ election[4] or 'Not announced' }}</p>
+
+        <p class="status">Status: {{ election[5] }}</p>
+
+        <a class="view-button"
+           href="{{ url_for('candidates', election_id=election[0]) }}">
+            View Candidates
+        </a>
+
+        {% if election[5]|lower == 'active' %}
+
+        <a class="view-button"
+           href="{{ url_for('vote', election_id=election[0]) }}">
+            Vote Now
+        </a>
+
+        {% elif election[5]|lower == 'completed' %}
+
+        <a class="view-button results-button"
+           href="{{ url_for('results', election_id=election[0]) }}">
+            View Results →
+        </a>
+
+        {% endif %}
+
+    </div>
+
+    {% else %}
+
+    <p>No elections available.</p>
+
+    {% endfor %}
+
+    <a class="back" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+</main>
+
+</body>
+</html>
+<a href="{{ url_for('admin.create_election') }}">
+    Create Election
+</a>

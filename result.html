@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VoteCampus - Election Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5fc;
+            color: #17345c;
+        }
+
+        header {
+            background: #075dcc;
+            color: white;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .banner {
+            background: linear-gradient(120deg, #075dcc, #318bed);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .summary-card, .result-card, .chart-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 4px 13px #dce4f0;
+            margin-bottom: 20px;
+        }
+
+        .summary-card h2 {
+            color: #075dcc;
+            font-size: 30px;
+        }
+
+        .result-row {
+            margin: 22px 0;
+        }
+
+        .result-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bar-background {
+            height: 17px;
+            background: #e5ecf7;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, #075dcc, #42a5f5);
+            border-radius: 20px;
+        }
+
+        .winner {
+            border-left: 5px solid #15965c;
+            background: #eaf8f0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .back {
+            display: inline-block;
+            color: #075dcc;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🗳️ VoteCampus</h2>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<main>
+
+    <section class="banner">
+        <h1>📊 Election Results</h1>
+        <h2>{{ election_name }}</h2>
+        <p>Final published voting summary</p>
+    </section>
+
+    <section class="summary">
+
+        <div class="summary-card">
+            <h3>Total Votes</h3>
+            <h2>{{ total_votes }}</h2>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Candidates</h3>
+            <h2>{{ results|length }}</h2>
+        </div>
+
+    </section>
+
+    {% if winner %}
+
+    <section class="winner">
+        <h2>🏆 Leading Candidate</h2>
+        <h3>{{ winner.name }}</h3>
+        <p>{{ winner.department }}</p>
+        <p>Total votes: {{ winner.votes }}</p>
+        <p>Vote share: {{ winner.percentage }}%</p>
+    </section>
+
+    {% endif %}
+
+    <section class="chart-card">
+
+        <h2>Candidate Vote Statistics</h2>
+
+        {% if results %}
+
+            {% for candidate in results %}
+
+            <div class="result-row">
+
+                <div class="result-heading">
+                    <strong>{{ candidate.name }}</strong>
+                    <span>{{ candidate.votes }} votes ({{ candidate.percentage }}%)</span>
+                </div>
+
+                <p>{{ candidate.department }}</p>
+
+                <div class="bar-background">
+                    <div class="bar"
+                         style="width: {{ candidate.percentage }}%">
+                    </div>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                No candidates or votes are recorded for this election.
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <a class="back" href="{{ url_for('elections') }}">
+        ← Back to Elections
+    </a>
+
+</main>
+
+</body>
+</html>

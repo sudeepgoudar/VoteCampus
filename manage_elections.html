@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Elections | VoteCampus</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f3f6fc; color: #172554; }
+        header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px 5%; background:#172554; color:#fff; }
+        header h2 { margin:0; color:#fff; }
+        a { color:#2563eb; text-decoration:none; }
+        .logout { color:#fff; }
+        main { width:min(1150px, 92%); margin:35px auto; }
+        .back { display:inline-block; margin-bottom:20px; padding:11px 16px; border-radius:7px; background:#2563eb; color:#fff; }
+        .panel { background:#fff; padding:24px; border-radius:13px; box-shadow:0 5px 20px rgba(15,23,42,.07); overflow-x:auto; }
+        table { width:100%; border-collapse:collapse; min-width:760px; }
+        th,td { padding:14px; text-align:left; border-bottom:1px solid #e5eaf2; vertical-align:middle; }
+        th { background:#eef3ff; }
+        select,button { padding:9px 11px; border:1px solid #cbd5e1; border-radius:6px; }
+        button { border:0; background:#2563eb; color:white; cursor:pointer; }
+        .empty { color:#64748b; padding:20px 0; }
+        .flash { padding:10px 14px; background:#fff7ed; color:#9a3412; border-radius:7px; margin:12px 0; }
+        form { display:flex; gap:8px; align-items:center; }
+        @media(max-width:600px) { header { padding:16px 4%; } .panel { padding:14px; } }
+    </style>
+</head>
+<body>
+<header>
+    <h2>🗳️ VoteCampus Admin</h2>
+    <a class="logout" href="{{ url_for('admin.admin_logout') }}">Logout</a>
+</header>
+<main>
+    <a class="back" href="{{ url_for('admin.admin_dashboard') }}">← Back to Dashboard</a>
+    <h1>Manage Elections</h1>
+    <p>Review elections and update their status.</p>
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    <section class="panel">
+    {% if elections %}
+      <table>
+        <thead><tr><th>ID</th><th>Election</th><th>Description</th><th>Start</th><th>End</th><th>Status</th><th>Update</th></tr></thead>
+        <tbody>
+        {% for election in elections %}
+          <tr>
+            <td>{{ election[0] }}</td>
+            <td>{{ election[1] }}</td>
+            <td>{{ election[2] or '—' }}</td>
+            <td>{{ election[3] }}</td>
+            <td>{{ election[4] }}</td>
+            <td>{{ election[5] }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('admin.update_election_status', election_id=election[0]) }}">
+                <select name="status" aria-label="Election status">
+                  {% for status in ['Upcoming', 'Active', 'Completed'] %}
+                    <option value="{{ status }}" {% if election[5] == status %}selected{% endif %}>{{ status }}</option>
+                  {% endfor %}
+                </select>
+                <button type="submit">Save</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty">No elections have been created yet.</p>
+    {% endif %}
+    </section>
+</main>
+</body>
+</html>
